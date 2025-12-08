@@ -50,7 +50,7 @@ PasswordValidator validator = new PasswordValidator()
     .requireLowercase()
     .requireDigits()
     .forbidSpaces()
-    .forbidPattern(".*\\d{3,}.*") // No 3+ consecutive digits
+    .forbidPattern(".*\\d{3,}.*") // Regex pattern to forbid 3+ consecutive digits
     .blacklistPasswords(new String[]{"password", "qwerty", "anything"})
     .forbidKnownBreaches();
 
@@ -92,11 +92,11 @@ Control which symbols are allowed in passwords:
 ```java
 // Using default symbol set
 PasswordValidator anySymbols = new PasswordValidator()
-    .requireSymbols(); // Requires one of: !@#$%^&*()_+-=[]{}|;:,.<>?`~"'\€£¥₹§±
+    .requireSymbols(); // Requires one of !@#$%^&*()_+-=[]{}|;:,.<>?`~"'\€£¥₹§±
 
-// Require specific symbols
+// Require specific symbols using regex pattern
 PasswordValidator specificSymbols = new PasswordValidator()
-    .matchPattern(".*[!?@#$%].*"); // Requires one of: ! ? @ # $ %
+    .matchPattern(".*[!?@#$%].*"); // Requires one of !?@#$%
 ```
 
 ## API Reference
